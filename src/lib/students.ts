@@ -6,7 +6,7 @@
 // there (apply_changes.py) and re-publish. The portal never asks a database for
 // names, so it loads instantly and works on slow or dropped connections.
 //
-// As of 2026-12-01, session 2026/2027: 446 active students.
+// As of 2026-12-01, session 2026/2027: 453 active students.
 // Graduates are not listed here -- they live in tendercare-web's alumni archive.
 // ============================================================================
 
@@ -423,6 +423,12 @@ export const STUDENTS: readonly DirectoryEntry[] = [
 	{ id: "TCH-2025-300", full_name: "Sanyaolu Taiwo", class_id: "SS3 Science" },
 	{ id: "TCH-2025-301", full_name: "Sulaimon Alimoh", class_id: "SS3 Science" },
 	{ id: "TCH-2025-302", full_name: "Sunny Mary", class_id: "SS3 Science" },
+	{ id: "TCH-2026-112", full_name: "Ndubuisi Peter", class_id: "SS3 Science" },
+	{ id: "TCH-2026-113", full_name: "Audu Vanessa", class_id: "SS3 Science" },
+	{ id: "TCH-2026-114", full_name: "Neri Raphael", class_id: "SS3 Science" },
+	{ id: "TCH-2026-115", full_name: "Orukpe Glory", class_id: "SS3 Science" },
+	{ id: "TCH-2026-116", full_name: "Fowowe Isabella Abiola", class_id: "SS3 Science" },
+	{ id: "TCH-2026-117", full_name: "Alaka Fawas", class_id: "SS3 Science" },
 	{ id: "TCH-2025-303", full_name: "Abdulrazak Abdulrahman", class_id: "SS3 Actuarial" },
 	{ id: "TCH-2025-304", full_name: "Abdusalam Timileyin", class_id: "SS3 Actuarial" },
 	{ id: "TCH-2025-305", full_name: "Abisoye Gold", class_id: "SS3 Actuarial" },
@@ -455,6 +461,7 @@ export const STUDENTS: readonly DirectoryEntry[] = [
 	{ id: "TCH-2025-332", full_name: "Shokoya Samuel", class_id: "SS3 Actuarial" },
 	{ id: "TCH-2025-333", full_name: "Sulaimon Aishat", class_id: "SS3 Actuarial" },
 	{ id: "TCH-2025-334", full_name: "Zulukadeen Rokeeb", class_id: "SS3 Actuarial" },
+	{ id: "TCH-2026-118", full_name: "Abdulsalam Aliyat", class_id: "SS3 Actuarial" },
 	{ id: "TCH-2025-116", full_name: "Abdul Rasheed Rodiat", class_id: "SS1 Unassigned" },
 	{ id: "TCH-2025-123", full_name: "Amusat Khalilulahi O", class_id: "SS1 Unassigned" },
 	{ id: "TCH-2025-124", full_name: "Faruk Aransiola", class_id: "SS1 Unassigned" },
