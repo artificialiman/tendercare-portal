@@ -6,7 +6,7 @@
 // there (apply_changes.py) and re-publish. The portal never asks a database for
 // names, so it loads instantly and works on slow or dropped connections.
 //
-// As of 2026-12-01, session 2026/2027: 453 active students.
+// As of 2026-12-06, session 2026/2027: 453 active students.
 // Graduates are not listed here -- they live in tendercare-web's alumni archive.
 // ============================================================================
 
@@ -298,7 +298,6 @@ export const STUDENTS: readonly DirectoryEntry[] = [
 	{ id: "TCH-2025-185", full_name: "Abimbola Israel", class_id: "SS2 Science" },
 	{ id: "TCH-2025-186", full_name: "Adebayo Ayomide", class_id: "SS2 Science" },
 	{ id: "TCH-2025-187", full_name: "Adesalu Kamal", class_id: "SS2 Science" },
-	{ id: "TCH-2025-188", full_name: "Adeshina Fawaz", class_id: "SS2 Science" },
 	{ id: "TCH-2025-189", full_name: "Ajayi Aminat", class_id: "SS2 Science" },
 	{ id: "TCH-2025-190", full_name: "Ajewole Darasimi", class_id: "SS2 Science" },
 	{ id: "TCH-2025-191", full_name: "Ajibola Rodiat", class_id: "SS2 Science" },
@@ -350,6 +349,7 @@ export const STUDENTS: readonly DirectoryEntry[] = [
 	{ id: "TCH-2026-079", full_name: "Inaku Elizabeth", class_id: "SS2 Science" },
 	{ id: "TCH-2026-080", full_name: "Babayemi Favour", class_id: "SS2 Science" },
 	{ id: "TCH-2026-081", full_name: "Olugbode Tajudeen", class_id: "SS2 Science" },
+	{ id: "TCH-2025-188", full_name: "Adeshina Fawaz", class_id: "SS2 Actuarial" },
 	{ id: "TCH-2025-234", full_name: "Abdulmojeed Saheed", class_id: "SS2 Actuarial" },
 	{ id: "TCH-2025-235", full_name: "Arekwen clement", class_id: "SS2 Actuarial" },
 	{ id: "TCH-2025-236", full_name: "Ekum honesty", class_id: "SS2 Actuarial" },
