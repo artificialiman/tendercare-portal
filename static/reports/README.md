@@ -53,3 +53,12 @@ one, the matching row needs to exist in Supabase's `students` table
 (`active: true`) and have a password hash in `portal_credentials` (see
 `scripts/set_shared_student_password.ts`) -- populating the static file
 and populating the roster/credentials are two separate steps.
+
+## First Term 2026/2027 -- published complete or not
+
+Every `TCH-2025-*` / `TCH-2026-*` page here is now rendered by
+`tendercare-teacher/scripts/report-pipeline` (`generate.py --all --no-gate
+--portal`), carrying each student's earlier terms plus whatever the office has
+entered for this term. Subjects still missing a CA or exam show as "pending"
+and are not counted in totals. Pages for students with no pipeline record
+(SS1 New, TCH-2025-335 to 376) are left as they were.

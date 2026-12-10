@@ -28,19 +28,47 @@ svg.crest-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .gate-crest { width: 58px; height: auto; color: var(--pd); margin: 0 auto 16px auto; display: block; }
 .gate-wrap h1 { font-family: var(--fs); font-size: 22px; color: var(--pd); margin-bottom: 4px; font-weight: 600; }
 .gate-sub { font-size: 12.5px; color: var(--ash); margin-bottom: 24px; letter-spacing: 0.02em; }
-.gate-input { width: 100%; padding: 13px 14px; font-family: var(--fn); font-size: 15px; border: 1.5px solid var(--pl); border-radius: 7px; margin-bottom: 12px; letter-spacing: 0.08em; text-align: center; transition: border-color 0.15s ease; }
+.gate-note { font-size: 11px; color: var(--p); background: var(--pg); border: 1px solid var(--pl); border-radius: 6px; padding: 8px 10px; margin-bottom: 16px; line-height: 1.5; }
+.gate-input { width: 100%; padding: 13px 14px; font-family: var(--fn); font-size: 15px; border: 1.5px solid var(--pl); border-radius: 7px; margin-bottom: 12px; letter-spacing: 0.08em; text-align: center; }
 .gate-input:focus { outline: none; border-color: var(--pd); box-shadow: 0 0 0 3px rgba(26,62,96,0.08); }
-.gate-btn { width: 100%; background: var(--pd); color: white; border: none; font-family: var(--fn); font-weight: 600; font-size: 14px; padding: 13px; border-radius: 7px; cursor: pointer; transition: background 0.15s ease; }
+.gate-btn { width: 100%; background: var(--pd); color: white; border: none; font-family: var(--fn); font-weight: 600; font-size: 14px; padding: 13px; border-radius: 7px; cursor: pointer; }
 .gate-btn:hover { background: #14324e; }
 .gate-error { color: var(--fail-fg); font-size: 12.5px; margin-top: 10px; min-height: 16px; }
+
 .page-wrap { max-width: 1000px; margin: 0 auto; }
 .archive-header { background: linear-gradient(135deg, var(--pd) 0%, #123049 100%); border-radius: 12px 12px 0 0; padding: 24px 28px; color: white; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .archive-header .ah-left { display: flex; align-items: center; gap: 14px; }
 .archive-header .ah-crest { width: 44px; height: auto; color: var(--lemon); flex-shrink: 0; }
 .archive-header h1 { font-family: var(--fs); font-size: 23px; font-weight: 600; letter-spacing: 0.3px; }
 .archive-header .ah-sub { font-size: 12px; color: rgba(255,255,255,0.68); margin-top: 3px; letter-spacing: 0.02em; }
+.nav-shell { background: white; border-left: 1px solid #d8dde3; border-right: 1px solid #d8dde3; padding: 16px 18px; }
+.nav-hint { font-size: 11px; color: var(--ash); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px; font-weight: 700; }
+.year-section { border: 1px solid #e2e6ea; border-radius: 9px; margin-bottom: 8px; overflow: hidden; }
+.year-section.is-current { border-color: var(--pd); box-shadow: 0 2px 10px rgba(26,62,96,0.08); }
+.year-header { width: 100%; display: flex; align-items: center; justify-content: space-between; background: var(--pg); border: none; padding: 13px 16px; cursor: pointer; font-family: var(--fn); text-align: left; }
+.year-header:hover { background: #e6eef9; }
+.year-section.is-current .year-header { background: var(--pd); }
+.year-section.is-current .year-header:hover { background: #163a58; }
+.year-chevron { font-size: 11px; color: var(--p); transition: transform 0.18s ease; display: inline-block; }
+.year-section.is-current .year-chevron { color: var(--lemon); }
+.year-header[aria-expanded="true"] .year-chevron { transform: rotate(90deg); }
+.year-header-left { display: flex; align-items: center; gap: 10px; }
+.year-label { font-weight: 600; font-size: 14.5px; color: var(--pd); }
+.year-section.is-current .year-label { color: white; }
+.year-class-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; background: var(--pl); color: var(--p); padding: 3px 9px; border-radius: 20px; }
+.year-section.is-current .year-class-tag { background: var(--lemon); color: var(--pd); }
+.year-term-count { font-size: 11px; color: var(--ash); }
+.year-section.is-current .year-term-count { color: rgba(255,255,255,0.65); }
+.year-body { padding: 13px 16px 15px 16px; }
+.term-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.term-pill { font-family: var(--fn); font-size: 12.5px; font-weight: 600; padding: 8px 17px; border-radius: 20px; border: 1px solid var(--pl); background: white; color: var(--p); cursor: pointer; }
+.term-pill:hover { background: var(--pg); }
+.term-pill.is-placeholder { color: var(--ash); border-style: dashed; }
+.term-pill.is-active { background: var(--pd); color: white; border-color: var(--pd); box-shadow: 0 2px 8px rgba(26,62,96,0.25); }
+.term-pill.is-placeholder.is-active { background: var(--ash); border-color: var(--ash); }
 .panel-viewport { background: #e8ebee; padding: 22px 0 8px 0; }
 .term-panel { display: flex; justify-content: center; }
+.term-panel[hidden] { display: none; }
 .card-inner { max-width: 1000px; width: 100%; background: white; box-shadow: 0 10px 32px rgba(20,40,70,0.14); border-radius: 8px; position: relative; overflow: hidden; padding: 42px 38px 32px 38px; }
 .watermark-crest { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 640px; height: auto; max-height: 94%; color: var(--pd); opacity: 0.045; pointer-events: none; z-index: 0; }
 .corner-logo { position: absolute; top: 24px; right: 28px; width: 54px; height: auto; color: var(--pd); opacity: 0.9; z-index: 2; }
@@ -64,19 +92,14 @@ svg.crest-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .score-cell { font-family: var(--fd); font-size: 1.08rem; color: var(--ink-s); }
 .total-score { font-family: var(--fd); font-size: 1.22rem; color: var(--pd); font-weight: 700; }
 .gdot { display: inline-flex; align-items: center; justify-content: center; width: 27px; height: 27px; border-radius: 50%; font-weight: 700; font-size: 10px; font-family: var(--fn); }
-.ga1 { background: #E8F8E8; color: #1A6640; }
-.gb2, .gb3 { background: var(--pg); color: var(--p); }
-.gc4, .gc5, .gc6 { background: var(--warn-bg); color: var(--warn-fg); }
-.gd7 { background: #FFE8D0; color: #A04000; }
-.ge8 { background: #FFE0E0; color: #7A2020; }
-.gf9 { background: var(--fail-bg); color: var(--fail-fg); }
+.ga1 { background: #E8F8E8; color: #1A6640; } .gb2, .gb3 { background: var(--pg); color: var(--p); }
+.gc4, .gc5, .gc6 { background: var(--warn-bg); color: var(--warn-fg); } .gd7 { background: #FFE8D0; color: #A04000; }
+.ge8 { background: #FFE0E0; color: #7A2020; } .gf9 { background: var(--fail-bg); color: var(--fail-fg); }
 .summary-band { position: relative; z-index: 1; margin-top: 18px; background: linear-gradient(135deg, var(--pd) 0%, #123049 100%); border-radius: 9px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .summary-band .sb-item { text-align: center; }
 .summary-band .sb-label { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); display: block; }
 .summary-band .sb-value { font-family: var(--fd); font-size: 1.45rem; color: var(--lemon); line-height: 1; display: block; }
 .summary-band .sb-unit { font-size: 9px; color: rgba(255,255,255,0.35); }
-.sb-flag { font-size: 11px; opacity: 0.65; cursor: help; }
-.grade-note { position: relative; z-index: 1; margin-top: 10px; font-size: 11px; border: 1px solid; border-radius: 6px; padding: 8px 12px; line-height: 1.5; }
 .remarks { position: relative; z-index: 1; margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .remark-box { background: var(--cream); border: 1px solid var(--cream-d); border-radius: 9px; padding: 15px 17px; position: relative; min-height: 100px; }
 .remark-box .remark-label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ash); margin-bottom: 7px; font-weight: 700; }
@@ -84,8 +107,7 @@ svg.crest-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .remark-box .remark-line { height: 1px; background: var(--cream-d); margin: 9px 0; }
 .remark-box .remark-signature { font-family: var(--fs); font-style: italic; font-size: 10px; color: var(--ash); margin-top: 4px; }
 .remark-box::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; border-radius: 9px 9px 0 0; }
-.remark-box.teacher::before { background: var(--pd); }
-.remark-box.principal::before { background: var(--lemon); }
+.remark-box.teacher::before { background: var(--pd); } .remark-box.principal::before { background: var(--lemon); }
 .footer-note { position: relative; z-index: 1; margin-top: 20px; font-size: 11px; text-align: right; border-top: 1px solid #ccc; padding-top: 11px; color: #555; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 .grade-key { display: flex; gap: 7px; flex-wrap: wrap; font-size: 9px; color: var(--ash); }
 .grade-key span { white-space: nowrap; }
@@ -94,33 +116,27 @@ svg.crest-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .placeholder-text { display: flex; flex-direction: column; gap: 6px; }
 .placeholder-text strong { font-family: var(--fs); font-size: 17px; color: var(--pd); }
 .placeholder-text span { font-size: 13px; color: var(--ash); line-height: 1.55; max-width: 520px; }
-.pending-row td { color: var(--ash); font-style: italic; background: #fafafa !important; }
-.pending-row .subject-name { font-style: normal; }
+.grade-note { position: relative; z-index: 1; margin-top: 10px; font-size: 11px; border: 1px solid var(--pl); background: var(--pg); color: var(--p); border-radius: 6px; padding: 8px 12px; line-height: 1.5; }
 @media print {
-    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
     body { background: white; padding: 0; }
     .gate-wrap { display: none !important; }
-    .archive-header { display: none !important; }
+    .archive-header, .nav-shell { display: none !important; }
     .card-inner { box-shadow: none; border-radius: 0; padding: 20px; }
     .watermark-crest { opacity: 0.07; }
+    .term-panel[hidden] { display: none !important; }
 }
 @media screen and (max-width: 700px) {
-    .archive-header { padding: 18px 18px; }
-    .archive-header h1 { font-size: 18px; }
-    .card-inner { padding: 18px 12px; }
-    .school-name { font-size: 20px; }
-    .report-table { font-size: 11px; }
-    .student-info { flex-direction: column; gap: 6px; }
-    .remarks { grid-template-columns: 1fr; }
-    .corner-logo { width: 40px; top: 14px; right: 14px; }
-    .watermark-crest { width: 420px; }
+    .archive-header { padding: 18px 18px; } .archive-header h1 { font-size: 18px; }
+    .nav-shell { padding: 12px 12px; } .card-inner { padding: 18px 12px; }
+    .school-name { font-size: 20px; } .report-table { font-size: 11px; }
+    .student-info { flex-direction: column; gap: 6px; } .remarks { grid-template-columns: 1fr; }
+    .corner-logo { width: 40px; top: 14px; right: 14px; } .watermark-crest { width: 420px; }
 }
 </style>
 </head>
 <body>
-
 <svg class="crest-defs" xmlns="http://www.w3.org/2000/svg">
-<symbol id="crest-symbol" viewBox="0 0 312.517888 359.467970"><g transform="translate(0.000000,366.000000) scale(0.100000,-0.100000)"
+    <symbol id="crest-symbol" viewBox="0 0 312.517888 359.467970"><g transform="translate(0.000000,366.000000) scale(0.100000,-0.100000)"
 fill="currentColor" stroke="none">
 <path d="M0 2875 l0 -785 26 0 c49 0 62 15 57 65 -6 50 -11 48 87 50 l45 1 3
 69 c2 51 6 66 13 55 8 -11 9 -2 6 33 -3 26 -2 49 2 51 3 2 22 5 41 7 19 2 38
@@ -394,25 +410,112 @@ l-61 -64 20 -38 c30 -60 25 -91 -20 -132 -21 -19 -48 -38 -60 -42 -18 -5 -20
 </g></symbol>
 </svg>
 
+
+
 <div id="site-content">
 <div class="page-wrap">
     <header class="archive-header">
         <div class="ah-left">
-            <svg class="ah-crest"><use href="#crest-symbol" xlink:href="#crest-symbol"/></svg>
+            <svg class="ah-crest"><use href="#crest-symbol"/></svg>
             <div>
                 <h1>Ebere Larry &middot; Academic Record</h1>
-                <div class="ah-sub">Tendercare Comprehensive College &nbsp;&middot;&nbsp; Student ID TCH-2025-313 &nbsp;&middot;&nbsp; SS2 Actuarial</div>
+                <div class="ah-sub">Tendercare Comprehensive College &nbsp;&middot;&nbsp; Student ID TCH-2025-313 &nbsp;&middot;&nbsp; SS3 Actuarial</div>
             </div>
         </div>
     </header>
 
-    <div class="panel-viewport">
-        <div class="term-panel">
+    <nav class="nav-shell" aria-label="Academic sessions">
+        <div class="nav-hint">Academic record</div>
+        
+        <div class="year-section" data-year="2025/2026">
+            <button type="button" class="year-header" data-year-toggle="2025/2026">
+                <span class="year-header-left">
+                    <span class="year-chevron">&#9656;</span>
+                    <span class="year-label">2025/2026</span>
+                    <span class="year-class-tag">SS2 Actuarial</span>
+                </span>
+                <span class="year-term-count">3 terms</span>
+            </button>
+            <div class="year-body" id="year_2025/2026" hidden>
+                <div class="term-pills">
+                    
+                    
+                    <button type="button" class="term-pill is-placeholder" data-term-target="y0t1_2025-2026">First</button>
+                    
+                    <button type="button" class="term-pill" data-term-target="y0t2_2025-2026">Second</button>
+                    
+                    <button type="button" class="term-pill is-placeholder" data-term-target="y0t3_2025-2026">Third</button>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <div class="year-section is-current" data-year="2026/2027">
+            <button type="button" class="year-header" data-year-toggle="2026/2027">
+                <span class="year-header-left">
+                    <span class="year-chevron">&#9656;</span>
+                    <span class="year-label">2026/2027</span>
+                    <span class="year-class-tag">SS3 Actuarial</span>
+                </span>
+                <span class="year-term-count">3 terms</span>
+            </button>
+            <div class="year-body" id="year_2026/2027" hidden>
+                <div class="term-pills">
+                    
+                    
+                    <button type="button" class="term-pill is-placeholder" data-term-target="y1t1_2026-2027">First</button>
+                    
+                    <button type="button" class="term-pill is-placeholder" data-term-target="y1t2_2026-2027">Second</button>
+                    
+                    <button type="button" class="term-pill is-placeholder" data-term-target="y1t3_2026-2027">Third</button>
+                    
+                </div>
+            </div>
+        </div>
+        
+    </nav>
+
+    <div class="panel-viewport" id="panel-viewport">
+        
+        
+        
+        
+        <div class="term-panel is-placeholder" id="panel_y0t1_2025-2026" data-term-id="y0t1_2025-2026" hidden>
             <div class="card-inner">
-                <svg class="watermark-crest"><use href="#crest-symbol" xlink:href="#crest-symbol"/></svg>
-                <svg class="corner-logo"><use href="#crest-symbol" xlink:href="#crest-symbol"/></svg>
+                <svg class="watermark-crest"><use href="#crest-symbol"/></svg>
+                <svg class="corner-logo"><use href="#crest-symbol"/></svg>
                 <div class="school-header">
-                    <svg class="header-logo"><use href="#crest-symbol" xlink:href="#crest-symbol"/></svg>
+                    <svg class="header-logo"><use href="#crest-symbol"/></svg>
+                    <div class="school-name">TENDER CARE COMPREHENSIVE COLLEGE</div>
+                    <div class="school-address">Kamalo Labori Sagamu Road, Gbaga, Ogun State.</div>
+                    <div class="school-phone">Tel: 08149135960; 08085042982</div>
+                </div>
+                <div class="term-badge">
+                    <div class="term-badge-inner">
+                        <span class="tb-label">Session</span>
+                        <span class="tb-value">FIRST TERM &middot; 2025/2026</span>
+                    </div>
+                </div>
+
+                
+                <div class="placeholder-notice">
+                    <div class="placeholder-icon">&#128196;</div>
+                    <div class="placeholder-text">
+                        <strong>Record not yet digitized</strong>
+                        <span>This term's broadsheet has not been entered into the system. Once CSV data is provided for this term, this panel will populate with the full subject table, summary band, and teacher/principal remarks.</span>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="term-panel" id="panel_y0t2_2025-2026" data-term-id="y0t2_2025-2026" hidden>
+            <div class="card-inner">
+                <svg class="watermark-crest"><use href="#crest-symbol"/></svg>
+                <svg class="corner-logo"><use href="#crest-symbol"/></svg>
+                <div class="school-header">
+                    <svg class="header-logo"><use href="#crest-symbol"/></svg>
                     <div class="school-name">TENDER CARE COMPREHENSIVE COLLEGE</div>
                     <div class="school-address">Kamalo Labori Sagamu Road, Gbaga, Ogun State.</div>
                     <div class="school-phone">Tel: 08149135960; 08085042982</div>
@@ -423,6 +526,8 @@ l-61 -64 20 -38 c30 -60 25 -91 -20 -132 -21 -19 -48 -38 -60 -42 -18 -5 -20
                         <span class="tb-value">SECOND TERM &middot; 2025/2026</span>
                     </div>
                 </div>
+
+                
                 <div class="student-info">
                     <div><span class="label">Student</span><span class="value">Ebere Larry</span></div>
                     <div><span class="label">Student ID</span><span class="value">TCH-2025-313</span></div>
@@ -430,132 +535,359 @@ l-61 -64 20 -38 c30 -60 25 -91 -20 -132 -21 -19 -48 -38 -60 -42 -18 -5 -20
                     <div><span class="label">Term</span><span class="value">Second</span></div>
                 </div>
                 <table class="report-table">
-<thead>
-<tr>
-<th style="width:38%;">Subject</th>
-<th style="width:18%;">CA</th>
-<th style="width:18%;">Exam</th>
-<th style="width:16%;">Total (100)</th>
-<th style="width:10%;">Grade</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="subject-name">Mathematics</td>
-<td class="score-cell">9</td><td class="score-cell">5</td>
-<td class="score-cell total-score">14</td>
-<td><span class="gdot gf9">F9</span></td>
-</tr><tr>
-<td class="subject-name">English</td>
-<td class="score-cell">11</td><td class="score-cell">18</td>
-<td class="score-cell total-score">29</td>
-<td><span class="gdot gf9">F9</span></td>
-</tr><tr>
-<td class="subject-name">Civic Education</td>
-<td class="score-cell">13</td><td class="score-cell">33</td>
-<td class="score-cell total-score">46</td>
-<td><span class="gdot gd7">D7</span></td>
-</tr><tr>
-<td class="subject-name">Data Processing</td>
-<td class="score-cell">18</td><td class="score-cell">42</td>
-<td class="score-cell total-score">60</td>
-<td><span class="gdot gc4">C4</span></td>
-</tr><tr>
-<td class="subject-name">Livestock</td>
-<td class="score-cell">18</td><td class="score-cell">42</td>
-<td class="score-cell total-score">60</td>
-<td><span class="gdot gc4">C4</span></td>
-</tr><tr>
-<td class="subject-name">Government</td>
-<td class="score-cell">18</td><td class="score-cell">42</td>
-<td class="score-cell total-score">60</td>
-<td><span class="gdot gc4">C4</span></td>
-</tr><tr>
-<td class="subject-name">Economics</td>
-<td class="score-cell">25</td><td class="score-cell">28</td>
-<td class="score-cell total-score">53</td>
-<td><span class="gdot gc6">C6</span></td>
-</tr><tr>
-<td class="subject-name">Accounting</td>
-<td class="score-cell">16</td><td class="score-cell">44</td>
-<td class="score-cell total-score">60</td>
-<td><span class="gdot gc4">C4</span></td>
-</tr><tr>
-<td class="subject-name">Literature</td>
-<td class="score-cell">28</td><td class="score-cell">25</td>
-<td class="score-cell total-score">53</td>
-<td><span class="gdot gc6">C6</span></td>
-</tr><tr>
-<td class="subject-name">Yoruba</td>
-<td class="score-cell">20</td><td class="score-cell">29</td>
-<td class="score-cell total-score">49</td>
-<td><span class="gdot gd7">D7</span></td>
-</tr><tr>
-<td class="subject-name">Commerce</td>
-<td class="score-cell">20</td><td class="score-cell">20</td>
-<td class="score-cell total-score">40</td>
-<td><span class="gdot ge8">E8</span></td>
-</tr><tr>
-<td class="subject-name">Marketing</td>
-<td class="score-cell">20</td><td class="score-cell">31</td>
-<td class="score-cell total-score">51</td>
-<td><span class="gdot gc6">C6</span></td>
-</tr><tr>
-<td class="subject-name">CRS</td>
-<td class="score-cell">15</td><td class="score-cell">38</td>
-<td class="score-cell total-score">53</td>
-<td><span class="gdot gc6">C6</span></td>
-</tr><tr>
-<td class="subject-name">History</td>
-<td class="score-cell">10</td><td class="score-cell">21</td>
-<td class="score-cell total-score">31</td>
-<td><span class="gdot gf9">F9</span></td>
-</tr>
-<tr class="total-row" style="font-weight:700; background:#e6edf5;">
-<td style="text-align:right; padding-right:15px; font-size:14px;">TOTALS</td>
-<td>&mdash;</td><td>&mdash;</td>
-<td style="font-family:var(--fd); font-size:1.4rem; color:var(--pd);">659</td>
-<td style="font-size:10px; color:var(--ash);">/1400</td>
-</tr>
-</tbody>
-</table>
-<div class="summary-band">
-<div class="sb-item"><span class="sb-label">Total Score</span><span class="sb-value">659<span class="sb-unit">/1400</span></span></div>
-<div class="sb-item"><span class="sb-label">Average</span><span class="sb-value">47.07<span class="sb-unit">/100</span></span></div>
-<div class="sb-item"><span class="sb-label">Subjects</span><span class="sb-value">14</span></div>
-<div class="sb-item"><span class="sb-label">Overall Grade&nbsp;<span class="sb-flag" title="Average is the source CSV's own Overall_Avg field (independently computed &mdash; not present in source CSV). Grade derived from that average per Tendercare's WAEC-style scale (A1&ge;75 down to F9&lt;40). Some subject totals in the source exceed 100 and are shown as recorded.">&#9432;</span></span><span class="sb-value">D7</span></div>
-</div>
-<div class="remarks">
-<div class="remark-box teacher">
-<div class="remark-label">Class Teacher's Comment</div>
-<div class="remark-content">&mdash; comment pending &mdash;</div>
-<div class="remark-line"></div>
-<div class="remark-signature">Signature: ___________________________<br>
-<span style="font-size:9px;opacity:0.7;">Class Teacher &middot; SS2 Actuarial</span></div>
-</div>
-<div class="remark-box principal">
-<div class="remark-label">Principal's Comment</div>
-<div class="remark-content">&mdash; comment pending &mdash;</div>
-<div class="remark-line"></div>
-<div class="remark-signature">Signature &amp; Stamp: ________________<br>
-<span style="font-size:9px;opacity:0.7;">Principal &middot; Tendercare Comprehensive College</span></div>
-</div>
-</div>
-<div class="footer-note">
-<div class="grade-key">
-<span>A1 &ge;75</span><span>B2 70&ndash;74</span><span>B3 65&ndash;69</span>
-<span>C4 60&ndash;64</span><span>C5 55&ndash;59</span><span>C6 50&ndash;54</span>
-<span>D7 45&ndash;49</span><span>E8 40&ndash;44</span><span>F9 &lt;40</span>
-</div>
-</div>
-<!-- source: s2act.csv | class: SS2 Actuarial | Tendercare Comprehensive College -->
+                    <thead><tr>
+                        <th style="width:38%;">Subject</th><th style="width:18%;">CA</th>
+                        <th style="width:18%;">Exam</th><th style="width:16%;">Total (100)</th><th style="width:10%;">Grade</th>
+                    </tr></thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td class="subject-name">Mathematics</td>
+                            <td class="score-cell">9</td>
+                            <td class="score-cell">5</td>
+                            
+                            <td class="score-cell total-score">14</td>
+                            <td><span class="gdot gf9">F9</span></td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="subject-name">English</td>
+                            <td class="score-cell">11</td>
+                            <td class="score-cell">18</td>
+                            
+                            <td class="score-cell total-score">29</td>
+                            <td><span class="gdot gf9">F9</span></td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="subject-name">Civic Education</td>
+                            <td class="score-cell">13</td>
+                            <td class="score-cell">33</td>
+                            
+                            <td class="score-cell total-score">46</td>
+                            <td><span class="gdot gd7">D7</span></td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="subject-name">Data Processing</td>
+                            <td class="score-cell">18</td>
+                            <td class="score-cell">42</td>
+                            
+                            <td class="score-cell total-score">60</td>
+                            <td><span class="gdot gc4">C4</span></td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="subject-name">Livestock</td>
+                            <td class="score-cell">18</td>
+                            <td class="score-cell">42</td>
+                            
+                            <td class="score-cell total-score">60</td>
+                            <td><span class="gdot gc4">C4</span></td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="subject-name">Government</td>
+                            <td class="score-cell">18</td>
+                            <td class="score-cell">42</td>
+                            
+                            <td class="score-cell total-score">60</td>
+                            <td><span class="gdot gc4">C4</span></td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="subject-name">Economics</td>
+                            <td class="score-cell">25</td>
+                            <td class="score-cell">28</td>
+                            
+                            <td class="score-cell total-score">53</td>
+                            <td><span class="gdot gc6">C6</span></td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="subject-name">Accounting</td>
+                            <td class="score-cell">16</td>
+                            <td class="score-cell">44</td>
+                            
+                            <td class="score-cell total-score">60</td>
+                            <td><span class="gdot gc4">C4</span></td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="subject-name">Literature</td>
+                            <td class="score-cell">28</td>
+                            <td class="score-cell">25</td>
+                            
+                            <td class="score-cell total-score">53</td>
+                            <td><span class="gdot gc6">C6</span></td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="subject-name">Yoruba</td>
+                            <td class="score-cell">20</td>
+                            <td class="score-cell">29</td>
+                            
+                            <td class="score-cell total-score">49</td>
+                            <td><span class="gdot gd7">D7</span></td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="subject-name">Commerce</td>
+                            <td class="score-cell">20</td>
+                            <td class="score-cell">20</td>
+                            
+                            <td class="score-cell total-score">40</td>
+                            <td><span class="gdot ge8">E8</span></td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="subject-name">Marketing</td>
+                            <td class="score-cell">20</td>
+                            <td class="score-cell">31</td>
+                            
+                            <td class="score-cell total-score">51</td>
+                            <td><span class="gdot gc6">C6</span></td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="subject-name">CRS</td>
+                            <td class="score-cell">15</td>
+                            <td class="score-cell">38</td>
+                            
+                            <td class="score-cell total-score">53</td>
+                            <td><span class="gdot gc6">C6</span></td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="subject-name">History</td>
+                            <td class="score-cell">10</td>
+                            <td class="score-cell">21</td>
+                            
+                            <td class="score-cell total-score">31</td>
+                            <td><span class="gdot gf9">F9</span></td>
+                            
+                        </tr>
+                        
+                        <tr class="total-row" style="font-weight:700; background:#e6edf5;">
+                            <td style="text-align:right; padding-right:15px; font-size:14px;">TOTALS</td>
+                            <td>&mdash;</td><td>&mdash;</td>
+                            <td style="font-family:var(--fd); font-size:1.4rem; color:var(--pd);">659</td>
+                            <td style="font-size:10px; color:var(--ash);">/1400</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="summary-band">
+                    <div class="sb-item"><span class="sb-label">Total Score</span><span class="sb-value">659<span class="sb-unit">/1400</span></span></div>
+                    <div class="sb-item"><span class="sb-label">Average</span><span class="sb-value">47.07<span class="sb-unit">/100</span></span></div>
+                    <div class="sb-item"><span class="sb-label">Grade</span><span class="sb-value">D</span></div>
+                </div>
+                <div class="grade-note">&#8505;&#65039; The <strong>Average</strong> above is computed as the sum of subject totals &divide; number of subjects with both CA and exam this term.</div>
+                
+                <div class="remarks">
+                    <div class="remark-box teacher">
+                        <div class="remark-label">Class Teacher's Comment</div>
+                        <div class="remark-content">&mdash; comment pending &mdash;</div>
+                        <div class="remark-line"></div>
+                        <div class="remark-signature">Signature: ___________________________<br>
+                        <span style="font-size:9px;opacity:0.7;">Class Teacher &middot; SS2 Actuarial</span></div>
+                    </div>
+                    <div class="remark-box principal">
+                        <div class="remark-label">Principal's Comment</div>
+                        <div class="remark-content">&mdash; comment pending &mdash;</div>
+                        <div class="remark-line"></div>
+                        <div class="remark-signature">Signature &amp; Stamp: ________________<br>
+                        <span style="font-size:9px;opacity:0.7;">Principal &middot; Tendercare Comprehensive College</span></div>
+                    </div>
+                </div>
+                <div class="footer-note">
+                    <div class="grade-key">
+                        <span>A1 &ge;75</span><span>B2 70&ndash;74</span><span>B3 65&ndash;69</span>
+                        <span>C4 60&ndash;64</span><span>C5 55&ndash;59</span><span>C6 50&ndash;54</span>
+                        <span>D7 45&ndash;49</span><span>E8 40&ndash;44</span><span>F9 &lt;40</span><span>&nbsp;&middot; Term grade: A &ge;75, B 65&ndash;74, C 50&ndash;64, D 45&ndash;49, E &lt;45</span>
+                    </div>
+                </div>
+                
             </div>
         </div>
+        
+        
+        <div class="term-panel is-placeholder" id="panel_y0t3_2025-2026" data-term-id="y0t3_2025-2026" hidden>
+            <div class="card-inner">
+                <svg class="watermark-crest"><use href="#crest-symbol"/></svg>
+                <svg class="corner-logo"><use href="#crest-symbol"/></svg>
+                <div class="school-header">
+                    <svg class="header-logo"><use href="#crest-symbol"/></svg>
+                    <div class="school-name">TENDER CARE COMPREHENSIVE COLLEGE</div>
+                    <div class="school-address">Kamalo Labori Sagamu Road, Gbaga, Ogun State.</div>
+                    <div class="school-phone">Tel: 08149135960; 08085042982</div>
+                </div>
+                <div class="term-badge">
+                    <div class="term-badge-inner">
+                        <span class="tb-label">Session</span>
+                        <span class="tb-value">THIRD TERM &middot; 2025/2026</span>
+                    </div>
+                </div>
+
+                
+                <div class="placeholder-notice">
+                    <div class="placeholder-icon">&#128196;</div>
+                    <div class="placeholder-text">
+                        <strong>Record not yet digitized</strong>
+                        <span>This term's broadsheet has not been entered into the system. Once CSV data is provided for this term, this panel will populate with the full subject table, summary band, and teacher/principal remarks.</span>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        
+        
+        
+        <div class="term-panel is-placeholder" id="panel_y1t1_2026-2027" data-term-id="y1t1_2026-2027" hidden>
+            <div class="card-inner">
+                <svg class="watermark-crest"><use href="#crest-symbol"/></svg>
+                <svg class="corner-logo"><use href="#crest-symbol"/></svg>
+                <div class="school-header">
+                    <svg class="header-logo"><use href="#crest-symbol"/></svg>
+                    <div class="school-name">TENDER CARE COMPREHENSIVE COLLEGE</div>
+                    <div class="school-address">Kamalo Labori Sagamu Road, Gbaga, Ogun State.</div>
+                    <div class="school-phone">Tel: 08149135960; 08085042982</div>
+                </div>
+                <div class="term-badge">
+                    <div class="term-badge-inner">
+                        <span class="tb-label">Session</span>
+                        <span class="tb-value">FIRST TERM &middot; 2026/2027</span>
+                    </div>
+                </div>
+
+                
+                <div class="placeholder-notice">
+                    <div class="placeholder-icon">&#128196;</div>
+                    <div class="placeholder-text">
+                        <strong>Record not yet digitized</strong>
+                        <span>This term's broadsheet has not been entered into the system. Once CSV data is provided for this term, this panel will populate with the full subject table, summary band, and teacher/principal remarks.</span>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="term-panel is-placeholder" id="panel_y1t2_2026-2027" data-term-id="y1t2_2026-2027" hidden>
+            <div class="card-inner">
+                <svg class="watermark-crest"><use href="#crest-symbol"/></svg>
+                <svg class="corner-logo"><use href="#crest-symbol"/></svg>
+                <div class="school-header">
+                    <svg class="header-logo"><use href="#crest-symbol"/></svg>
+                    <div class="school-name">TENDER CARE COMPREHENSIVE COLLEGE</div>
+                    <div class="school-address">Kamalo Labori Sagamu Road, Gbaga, Ogun State.</div>
+                    <div class="school-phone">Tel: 08149135960; 08085042982</div>
+                </div>
+                <div class="term-badge">
+                    <div class="term-badge-inner">
+                        <span class="tb-label">Session</span>
+                        <span class="tb-value">SECOND TERM &middot; 2026/2027</span>
+                    </div>
+                </div>
+
+                
+                <div class="placeholder-notice">
+                    <div class="placeholder-icon">&#128196;</div>
+                    <div class="placeholder-text">
+                        <strong>Record not yet digitized</strong>
+                        <span>This term's broadsheet has not been entered into the system. Once CSV data is provided for this term, this panel will populate with the full subject table, summary band, and teacher/principal remarks.</span>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="term-panel is-placeholder" id="panel_y1t3_2026-2027" data-term-id="y1t3_2026-2027" hidden>
+            <div class="card-inner">
+                <svg class="watermark-crest"><use href="#crest-symbol"/></svg>
+                <svg class="corner-logo"><use href="#crest-symbol"/></svg>
+                <div class="school-header">
+                    <svg class="header-logo"><use href="#crest-symbol"/></svg>
+                    <div class="school-name">TENDER CARE COMPREHENSIVE COLLEGE</div>
+                    <div class="school-address">Kamalo Labori Sagamu Road, Gbaga, Ogun State.</div>
+                    <div class="school-phone">Tel: 08149135960; 08085042982</div>
+                </div>
+                <div class="term-badge">
+                    <div class="term-badge-inner">
+                        <span class="tb-label">Session</span>
+                        <span class="tb-value">THIRD TERM &middot; 2026/2027</span>
+                    </div>
+                </div>
+
+                
+                <div class="placeholder-notice">
+                    <div class="placeholder-icon">&#128196;</div>
+                    <div class="placeholder-text">
+                        <strong>Record not yet digitized</strong>
+                        <span>This term's broadsheet has not been entered into the system. Once CSV data is provided for this term, this panel will populate with the full subject table, summary band, and teacher/principal remarks.</span>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        
     </div>
 </div>
 </div>
 
-<script></script>
+<script>
 
+
+function initArchive() {
+    document.querySelectorAll(".year-header").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const targetYear = btn.getAttribute("data-year-toggle");
+            const body = document.getElementById("year_" + targetYear);
+            const isOpen = body.hidden === false;
+            body.hidden = isOpen;
+            btn.setAttribute("aria-expanded", String(!isOpen));
+        });
+    });
+    document.querySelectorAll(".term-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+            const termId = pill.getAttribute("data-term-target");
+            document.querySelectorAll(".term-panel").forEach(p => p.hidden = true);
+            document.querySelectorAll(".term-pill").forEach(p => p.classList.remove("is-active"));
+            const panel = document.getElementById("panel_" + termId);
+            if (panel) panel.hidden = false;
+            pill.classList.add("is-active");
+        });
+    });
+    const currentTermId = "y0t2_2025-2026";
+    const currentPanel = document.getElementById("panel_" + currentTermId);
+    if (currentPanel) currentPanel.hidden = false;
+    const currentPill = document.querySelector('[data-term-target="' + currentTermId + '"]');
+    if (currentPill) {
+        currentPill.classList.add("is-active");
+        const yearSection = currentPill.closest(".year-section");
+        if (yearSection) {
+            const yearBody = yearSection.querySelector(".year-body");
+            if (yearBody) yearBody.hidden = false;
+        }
+    }
+}
+initArchive();
+</script>
 </body>
 </html>
