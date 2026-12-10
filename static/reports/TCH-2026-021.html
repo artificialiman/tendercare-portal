@@ -34,7 +34,7 @@ svg.crest-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .gate-btn { width: 100%; background: var(--pd); color: white; border: none; font-family: var(--fn); font-weight: 600; font-size: 14px; padding: 13px; border-radius: 7px; cursor: pointer; }
 .gate-btn:hover { background: #14324e; }
 .gate-error { color: var(--fail-fg); font-size: 12.5px; margin-top: 10px; min-height: 16px; }
-
+#site-content { display: none; }
 .page-wrap { max-width: 1000px; margin: 0 auto; }
 .archive-header { background: linear-gradient(135deg, var(--pd) 0%, #123049 100%); border-radius: 12px 12px 0 0; padding: 24px 28px; color: white; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .archive-header .ah-left { display: flex; align-items: center; gap: 14px; }
@@ -416,6 +416,16 @@ l-61 -64 20 -38 c30 -60 25 -91 -20 -132 -21 -19 -48 -38 -60 -42 -18 -5 -20
 </svg>
 
 
+<div class="gate-wrap" id="gate-wrap">
+    <svg class="gate-crest"><use href="#crest-symbol"/></svg>
+    <h1>Precious Nehmat</h1>
+    <div class="gate-sub">Tendercare Comprehensive College &middot; TCH-2026-021</div>
+    <div class="gate-note">Temporary access code for all students: <strong>12345678</strong></div>
+    <input type="password" class="gate-input" id="gate-input" placeholder="Enter access code" autocomplete="off">
+    <button type="button" class="gate-btn" id="gate-btn">Unlock Record</button>
+    <div class="gate-error" id="gate-error"></div>
+</div>
+
 
 <div id="site-content">
 <div class="page-wrap">
@@ -740,6 +750,25 @@ l-61 -64 20 -38 c30 -60 25 -91 -20 -132 -21 -19 -48 -38 -60 -42 -18 -5 -20
 
 <script>
 
+const PLAINTEXT_PASSWORD = "12345678";
+function attemptUnlock() {
+    const input = document.getElementById("gate-input");
+    const errorEl = document.getElementById("gate-error");
+    const value = input.value.trim();
+    if (!value) return;
+    if (value === PLAINTEXT_PASSWORD) {
+        document.getElementById("gate-wrap").style.display = "none";
+        document.getElementById("site-content").style.display = "block";
+        initArchive();
+    } else {
+        errorEl.textContent = "Incorrect access code. Please try again.";
+        input.value = "";
+        input.focus();
+    }
+}
+document.getElementById("gate-btn").addEventListener("click", attemptUnlock);
+document.getElementById("gate-input").addEventListener("keydown", (e) => { if (e.key === "Enter") attemptUnlock(); });
+
 
 function initArchive() {
     document.querySelectorAll(".year-header").forEach(btn => {
@@ -774,7 +803,7 @@ function initArchive() {
         }
     }
 }
-initArchive();
+
 </script>
 </body>
 </html>
