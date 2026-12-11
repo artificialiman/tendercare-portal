@@ -3,6 +3,8 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+	// Older Android phone browsers are common among parents: build for them too.
+	build: { target: ['es2018', 'chrome70', 'firefox68', 'safari12'] },
 	plugins: [
 		sveltekit({
 			compilerOptions: {

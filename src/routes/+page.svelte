@@ -1,22 +1,12 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import { listDirectory, type DirectoryEntry } from '$lib/data';
+	import { STUDENTS, type DirectoryEntry } from '$lib/students';
 	import Crest from '$lib/components/Crest.svelte';
 
-	let students = $state<DirectoryEntry[]>([]);
-	let loading = $state(true);
-	let error = $state('');
+	// The list is part of the page the server sends (no script needed to see
+	// it), so the directory shows even on old phone browsers or when the
+	// page's script fails to download. Search filters it once the script runs.
+	const students: DirectoryEntry[] = [...STUDENTS];
 	let search = $state('');
-
-	onMount(async () => {
-		try {
-			students = await listDirectory();
-		} catch (e) {
-			error = e instanceof Error ? e.message : 'Failed to load directory';
-		} finally {
-			loading = false;
-		}
-	});
 
 	const filtered = $derived(
 		search.trim()
@@ -59,10 +49,8 @@
 		/>
 	</header>
 
-	{#if error}
-		<p class="directory-error">{error}</p>
-	{:else if loading}
-		<p class="directory-loading">Loading…</p>
+	{#if filtered.length === 0}
+		<p class="directory-loading">No student matches “{search}”.</p>
 	{:else}
 		{#each [...byClass.entries()] as [classId, classStudents] (classId)}
 			<section class="class-group">

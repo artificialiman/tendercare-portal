@@ -1,145 +1,33 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import Crest from '$lib/components/Crest.svelte';
 
+	// A plain form posted to this page's server action (+page.server.ts):
+	// works on every phone browser, with or without this page's script.
+	let { form } = $props();
 	const studentId = $derived(page.params.id);
-
-	let loading = $state(true);
-	let notFound = $state(false);
-	let redirecting = $state(false);
-
-	// Password gate — verified server-side against portal_credentials via
-	// /result/[id]/login (see that route's comment for the current
-	// shared-password policy and why it replaced the fully-open version
-	// that used to be here, and tendercare-teacher's README for why the
-	// version before *that* — one password hardcoded in view-source —
-	// wasn't something to carry forward as-is either).
-	let unlocked = $state(false);
-	let passwordInput = $state('');
-	let checkingPassword = $state(false);
-	let passwordError = $state('');
-
-	const SESSION_KEY = $derived(studentId ? `tc-portal-unlocked:${studentId}` : '');
-
-	onMount(() => {
-		if (studentId && sessionStorage.getItem(SESSION_KEY) === '1') {
-			unlocked = true;
-			void loadResult();
-		}
-	});
-
-	async function handleUnlock(e: SubmitEvent) {
-		e.preventDefault();
-		if (!studentId) return;
-		checkingPassword = true;
-		passwordError = '';
-		try {
-			const res = await fetch(`/result/${studentId}/login`, {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ password: passwordInput })
-			});
-			const body = await res.json();
-			if (!body.ok) {
-				passwordError = body.error ?? 'Incorrect student ID or password.';
-				return;
-			}
-			sessionStorage.setItem(SESSION_KEY, '1');
-			unlocked = true;
-			await loadResult();
-		} finally {
-			checkingPassword = false;
-		}
-	}
-
-	/**
-	 * Results are static and hardcoded in the repo, not a Supabase query.
-	 * This used to call getStudent/getScores/getClassSize (live reads
-	 * against the students/scores tables) and re-render the transcript
-	 * from that data in Svelte. Per the antifail doctrine, that's exactly
-	 * backwards for this piece: a full transcript is a "heavy report
-	 * file," not something worth a network round-trip on every view,
-	 * especially for a demographic with slow/unreliable connections.
-	 *
-	 * The actual report pages are generated ahead of time by the Python
-	 * pipeline (schema + Jinja2 template + generate.py, see
-	 * tendercare-teacher's handoff notes / the crosscheck doc) and land
-	 * as static files in this repo's static/reports/ directory -- fully
-	 * self-contained HTML, including their own crest watermark and
-	 * teacher/principal remark sections, no further data fetch needed.
-	 * This route's job, once the password check above succeeds, is only
-	 * to hand the browser off to that static file -- same-origin, no
-	 * external network call, no database read.
-	 *
-	 * static/reports/ only has a handful of example files in it right
-	 * now (one per class-arm, from the pipeline's demo run). Populating
-	 * it for every real student is the generation script's job, not
-	 * this route's -- this just wires up where the result goes once it
-	 * exists.
-	 */
-	async function loadResult() {
-		if (!studentId) return;
-		loading = true;
-		notFound = false;
-		const res = await fetch(`/reports/${studentId}.html`, { method: 'HEAD' });
-		if (!res.ok) {
-			notFound = true;
-			loading = false;
-			return;
-		}
-		redirecting = true;
-		window.location.href = `/reports/${studentId}.html`;
-	}
+	let checking = $state(false);
 </script>
 
 <svelte:head>
 	<title>Results — Tendercare Comprehensive College</title>
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-	<link
-		href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
-		rel="stylesheet"
-	/>
 </svelte:head>
 
-{#if !unlocked}
-	<div class="unlock-page">
-		<div class="unlock-card">
-			<Crest size="3rem" class="unlock-crest" />
-			<h1>Student ID: {studentId}</h1>
-			<p>Enter your result password to continue.</p>
-			<form onsubmit={handleUnlock}>
-				<input
-					type="password"
-					placeholder="Password"
-					bind:value={passwordInput}
-					required
-					autocomplete="current-password"
-				/>
-				{#if passwordError}
-					<p class="unlock-error" role="alert">{passwordError}</p>
-				{/if}
-				<button type="submit" disabled={checkingPassword}>
-					{checkingPassword ? 'Checking…' : 'View result'}
-				</button>
-			</form>
-		</div>
+<div class="unlock-page">
+	<div class="unlock-card">
+		<Crest size="3rem" class="unlock-crest" />
+		<h1>Student ID: {studentId}</h1>
+		<p>Enter your result password to continue.</p>
+		<form method="POST" onsubmit={() => (checking = true)}>
+			<input type="password" name="password" placeholder="Password" required autocomplete="current-password" />
+			{#if form?.error}
+				<p class="unlock-error" role="alert">{form.error}</p>
+			{/if}
+			<button type="submit" disabled={checking}>{checking ? 'Opening…' : 'View result'}</button>
+		</form>
+		<p style="margin-top:1rem"><a href="/">Back to the directory</a></p>
 	</div>
-{:else if loading}
-	<div class="loading-state">Loading…</div>
-{:else if redirecting}
-	<div class="loading-state">Opening your result…</div>
-{:else if notFound}
-	<div class="loading-state">
-		<p>No result file found yet for ID <strong>{studentId}</strong>.</p>
-		<p style="opacity:0.6; font-size: 0.9em;">
-			The static report for this student hasn't been generated yet -- see
-			the report-generation pipeline (schema + template + generate.py).
-		</p>
-		<a href="/">Back to directory</a>
-	</div>
-{/if}
+</div>
 
 <style>
 	.loading-state {
