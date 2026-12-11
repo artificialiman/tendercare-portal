@@ -1,0 +1,9 @@
+# Second copy of the portal, independent of Vercel.
+# Set STUDENT_LOGIN_PASSWORD in Netlify (Site configuration > Environment variables),
+# the same value as on Vercel, or the password box will refuse every login.
+[build]
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "22"

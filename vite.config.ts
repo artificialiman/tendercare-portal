@@ -1,4 +1,9 @@
-import adapter from '@sveltejs/adapter-vercel';
+import vercel from '@sveltejs/adapter-vercel';
+import netlify from '@sveltejs/adapter-netlify';
+
+// The same repo deploys to Vercel and to Netlify (a second, independent copy).
+// Netlify sets NETLIFY=true during its builds.
+const adapter = process.env.NETLIFY ? netlify : vercel;
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 

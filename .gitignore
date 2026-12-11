@@ -6,3 +6,5 @@ build
 .env.*
 !.env.example
 vite.config.ts.timestamp-*
+
+.netlify
