@@ -14,7 +14,11 @@ export default defineConfig({
 			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
 			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
 			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
-			adapter: adapter()
+			adapter: adapter(),
+			// Absolute asset paths: the error page is rendered for any unknown URL,
+			// including ones two folders deep (/reports/x/), where relative paths
+			// pointed at /reports/_app/... and left a blank, never-loading page.
+			paths: { relative: false }
 		})
 	]
 });
