@@ -6,7 +6,7 @@
 // there (apply_changes.py) and re-publish. The portal never asks a database for
 // names, so it loads instantly and works on slow or dropped connections.
 //
-// As of 2026-12-08, session 2026/2027: 408 active students.
+// As of 2026-12-12, session 2026/2027: 408 active students.
 // Graduates are not listed here -- they live in tendercare-web's alumni archive.
 // ============================================================================
 
@@ -74,7 +74,7 @@ export const STUDENTS: readonly DirectoryEntry[] = [
 	{ id: "TCH-2026-053", full_name: "Okebiyi Phoebe", class_id: "JSS1B" },
 	{ id: "TCH-2026-054", full_name: "Obaoye Dasola", class_id: "JSS1B" },
 	{ id: "TCH-2026-055", full_name: "Oyebode Mercy", class_id: "JSS1B" },
-	{ id: "TCH-2026-056", full_name: "Shobowalw Faith", class_id: "JSS1B" },
+	{ id: "TCH-2026-056", full_name: "Sobowale Faith", class_id: "JSS1B" },
 	{ id: "TCH-2026-057", full_name: "Sanni Arafat", class_id: "JSS1B" },
 	{ id: "TCH-2026-058", full_name: "Toki Abigail", class_id: "JSS1B" },
 	{ id: "TCH-2026-087", full_name: "Fakunle Eniola", class_id: "JSS1B" },
@@ -420,7 +420,7 @@ export const STUDENTS: readonly DirectoryEntry[] = [
 	{ id: "TCH-2025-328", full_name: "Osunubi Gbolahan", class_id: "SS3 Actuarial" },
 	{ id: "TCH-2025-329", full_name: "Oyebode Precious", class_id: "SS3 Actuarial" },
 	{ id: "TCH-2025-330", full_name: "Peter Godwin", class_id: "SS3 Actuarial" },
-	{ id: "TCH-2025-331", full_name: "Shobowale Isaac", class_id: "SS3 Actuarial" },
+	{ id: "TCH-2025-331", full_name: "Sobowale Isaac", class_id: "SS3 Actuarial" },
 	{ id: "TCH-2025-332", full_name: "Shokoya Samuel", class_id: "SS3 Actuarial" },
 	{ id: "TCH-2025-333", full_name: "Sulaimon Aishat", class_id: "SS3 Actuarial" },
 	{ id: "TCH-2025-334", full_name: "Zulukadeen Rokeeb", class_id: "SS3 Actuarial" },
